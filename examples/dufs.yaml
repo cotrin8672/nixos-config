@@ -1,0 +1,17 @@
+# Install a private copy as /var/lib/dufs/config.yaml (owner dufs, mode 0600).
+# Transfer the existing private config or replace the password below locally.
+serve-path: /srv/storage
+bind: 127.0.0.1
+port: 5000
+path-prefix: /dufs
+
+auth:
+  - '@/share:ro'
+  - 'zotero:REPLACE_WITH_A_PRIVATE_PASSWORD_OR_HASH@/zotero:rw'
+
+allow-all: false
+allow-upload: true
+allow-delete: true
+allow-search: true
+allow-archive: true
+compress: low

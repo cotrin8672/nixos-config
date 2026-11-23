@@ -1,0 +1,15 @@
+/result
+/result-*
+/.private/
+/secrets/
+/dufs.yaml
+*.key
+*.pem
+*.db
+*.db-*
+*.sqlite*
+*.backup
+*.bak
+*.tar*
+*.qcow2
+*.vhdx
