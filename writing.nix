@@ -12,7 +12,7 @@
     # nvim: lazy.nvim, treesitter parsers, Mason installers, snacks images
     git gcc gnumake tree-sitter nodejs deno unzip wget curl gzip imagemagick
     # general CLI
-    ripgrep fd fzf zoxide gh ghq chezmoi tmux direnv
+    ripgrep fd fzf zoxide gh ghq chezmoi direnv
   ];
 
   # On `nixos-rebuild switch` (and at login), as cotrin: pull the dotfiles and apply only
@@ -51,11 +51,4 @@
     enable = true;
     config.url."git@github.com:".pushInsteadOf = "https://github.com/";
   };
-  # A fixed agent path, so tmux sessions keep working after reconnecting over SSH.
-  environment.extraInit = ''
-    if [ -n "''${SSH_AUTH_SOCK-}" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/agent.sock" ] && [ -S "$SSH_AUTH_SOCK" ]; then
-      ln -sfn "$SSH_AUTH_SOCK" "$HOME/.ssh/agent.sock"
-      export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
-    fi
-  '';
 }
