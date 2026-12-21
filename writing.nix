@@ -14,4 +14,26 @@
     # general CLI
     ripgrep fd fzf zoxide gh ghq chezmoi tmux direnv
   ];
+
+  # The dotfiles mix desktop and server settings, so the server takes only these
+  # targets (chezmoi symlink mode: a pull updates existing files, apply adds new ones).
+  systemd.user.services.dotfiles-sync = {
+    description = "Pull the dotfiles and apply the nvim, pi and nushell configs";
+    unitConfig.ConditionUser = "cotrin";
+    path = with pkgs; [ chezmoi git ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      src=$HOME/.local/share/chezmoi
+      [ -d "$src/.git" ] || chezmoi init https://github.com/cotrin8672/dotfiles.git
+      git -C "$src" pull --ff-only --autostash
+      chezmoi apply --force ~/.config/nvim ~/.pi ~/.config/nushell ~/.texresfmt.toml
+    '';
+  };
+  systemd.user.timers.dotfiles-sync = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnStartupSec = "1min";
+      OnUnitActiveSec = "1h";
+    };
+  };
 }
