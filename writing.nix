@@ -21,7 +21,7 @@ in
     (callPackage ./pkgs/texres.nix { })
     pi-coding-agent
     # nvim: lazy.nvim, treesitter parsers, Mason installers, snacks images
-    git gcc gnumake tree-sitter nodejs unzip wget curl gzip imagemagick
+    git gcc gnumake tree-sitter nodejs deno unzip wget curl gzip imagemagick
     # general CLI
     ripgrep fd fzf zoxide gh ghq chezmoi tmux direnv
   ];
