@@ -9,6 +9,10 @@
   ];
 
   boot.swraid.enable = true;
+  # No mail on this host: RAID events (Fail, DegradedArray, ...) go to the journal at crit.
+  boot.swraid.mdadmConf = "PROGRAM ${pkgs.writeShellScript "mdadm-event" ''
+    ${pkgs.util-linux}/bin/logger -p daemon.crit -t mdadm -- "$*"
+  ''}";
 
   fileSystems."/srv/server-data" = {
     device = "/dev/disk/by-uuid/d5d552c9-7e4d-42fb-81b8-bf3b3a90aff9";
