@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 {
-  imports = [ ./hardware-configuration.nix ./desktop-server.nix ./ssh-access.nix ];
+  imports = [ ./hardware-configuration.nix ./desktop-server.nix ./ssh-access.nix ./writing.nix ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = false;
