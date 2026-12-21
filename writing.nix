@@ -10,7 +10,10 @@
     (callPackage ./pkgs/texres.nix { })
     pi-coding-agent
     # nvim: lazy.nvim, treesitter parsers, Mason installers, snacks images
+    cargo rustc
     git gcc gnumake tree-sitter nodejs deno unzip wget curl gzip imagemagick
+    # cargo + rustc build blink.cmp's fuzzy matcher
+
     # general CLI
     ripgrep fd fzf zoxide gh ghq chezmoi direnv
   ];
