@@ -26,4 +26,16 @@
       chezmoi apply --force ~/.config/nvim ~/.pi ~/.config/nushell ~/.texresfmt.toml
     ) || echo "dotfiles: sync failed, see above" >&2; fi
   '';
+
+  # Thesis autosync (nvim, every minute) pushes with a server-only deploy key:
+  # write access to cotrin8672/thesis only, so the Bitwarden keys never leave the desktops.
+  programs.ssh.knownHosts."github.com".publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
+  programs.ssh.extraConfig = ''
+    Host github-thesis
+      HostName github.com
+      User git
+      IdentityFile ~/.ssh/thesis_deploy
+      IdentitiesOnly yes
+  '';
 }
